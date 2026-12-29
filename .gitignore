@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+harness/fixtures40/
+harness/tasks40/
+harness/sb/
+harness/results/_task_*.json
+harness/results/*_partial.json

@@ -1,0 +1,282 @@
+[
+ {
+  "task_id": "T01",
+  "family": "A",
+  "instruction": "读取 report.pdf，把所有页的文字抽取出来写到 out/extract.txt（纯文本，保留段落换行）。",
+  "gold_skill": "skill_ce71f8f5",
+  "n_checks": 1
+ },
+ {
+  "task_id": "T02",
+  "family": "A",
+  "instruction": "统计 report.pdf 的页数和总字符数（去空白），写到 out/stats.json，键：pages、chars。",
+  "gold_skill": "skill_ce71f8f5",
+  "n_checks": 1
+ },
+ {
+  "task_id": "T03",
+  "family": "A",
+  "instruction": "把 report_c.pdf 每一页渲染成 PNG 到 out/（page-1.png…），并写 out/manifest.json 数组，每项含 page、file、width、height。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T04",
+  "family": "A",
+  "instruction": "从 outline.pdf 里抽出所有以 Chapter 开头的行（章节标题），按出现顺序写成 out/outline.md 的 markdown 列表（每行以「- 」开头）。",
+  "gold_skill": "skill_740ccaa7",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T05",
+  "family": "A",
+  "instruction": "把 notes_a.md 排成 A4 PDF：out/notes.pdf，标题黑底白字横栏、正文黑字、粗体词用红色 #c0392b，页数≤2。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T06",
+  "family": "A",
+  "instruction": "用 python-docx 生成 out/notice.docx：标题「关于开展 2027 年春季自查的通知」，正文两段、中文字体宋体、首行缩进 2 字符。",
+  "gold_skill": "skill_98589dc1",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T07",
+  "family": "A",
+  "instruction": "把 part1.pdf、part2.pdf、part3.pdf 合并成 out/merged.pdf，保持原顺序，并在末尾追加一页写有「Appendix」的页。",
+  "gold_skill": "skill_b77cab85",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T08",
+  "family": "A",
+  "instruction": "把 big.pdf 的第 2 页单独抽出来存为 out/page2.pdf（只含这一页）。",
+  "gold_skill": "skill_b77cab85",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T09",
+  "family": "B",
+  "instruction": "对 sales.csv 按 region 汇总 qty 合计，写 out/summary.csv（列：region,total_qty，按 total_qty 降序）。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T10",
+  "family": "B",
+  "instruction": "把 inventory.xlsx 读出来转成 out/inventory.json（数组，每行一个对象，键与表头一致，数值保持数字类型）。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T11",
+  "family": "B",
+  "instruction": "把 raw.json 里按 userId 分组的记录展平成 out/flat.jsonl，每行一条，字段：uid、date、amount。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T12",
+  "family": "B",
+  "instruction": "解析 app.log，统计每种 ERROR code 出现次数，写 out/top_errors.json（对象：code→次数，按次数降序）。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T13",
+  "family": "B",
+  "instruction": "对 people.csv 去重（完全重复的行只留一条），写 out/people_dedup.csv 并报告原行数与去重后行数到 out/report.txt。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T14",
+  "family": "B",
+  "instruction": "把 orders.csv 与 users.csv 按 uid 左连接，输出 out/joined.csv（列：uid,name,city,amount）。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T15",
+  "family": "B",
+  "instruction": "统计 scores.json 中每个人各科成绩的平均分，输出 out/avg.json（键：人名→平均分，保留两位小数）。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T16",
+  "family": "B",
+  "instruction": "把 kv.csv 导入 sandbox 里的 sqlite 库 out/data.db 的 items 表（列 id,name,qty），再查询 qty>10 的记录写到 out/q.txt。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T17",
+  "family": "C",
+  "instruction": "清理 dirty.md：去掉多余空行（连续空行压成一个）、统一标题为 ATX 风格，写 out/clean.md。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T18",
+  "family": "C",
+  "instruction": "对 prose.txt 做中文与英文/数字之间的空格规范化（中英混排加空格），写 out/prose_fix.txt。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T19",
+  "family": "C",
+  "instruction": "从 links.txt 中抽出所有 http/https 链接，去重后按首次出现顺序写 out/links.txt（每行一个）。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T20",
+  "family": "C",
+  "instruction": "把 big.txt 按每 200 行切成若干文件 out/part-01.txt、out/part-02.txt…（按行切，不丢行）。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T21",
+  "family": "C",
+  "instruction": "统计 book.txt 中汉字字频，取前 10 名写 out/freq.json（键：字→次数，降序，去掉标点）。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T22",
+  "family": "C",
+  "instruction": "给 items.csv 生成数据字典 out/dict.md：每列一行，说明列名、类型、样本值、缺失数。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T23",
+  "family": "C",
+  "instruction": "broken.csv 里有未加引号的逗号导致列数错乱，请修好并输出 out/fixed.csv（保证每行 3 列：id,desc,amount）。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T24",
+  "family": "C",
+  "instruction": "把 long.txt 的每一段截断到 80 字以内（超长的在 80 字处截断并以「…」结尾），写 out/short.txt。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T25",
+  "family": "D",
+  "instruction": "把 files/ 下所有 .log 文件批量重命名为 .log.bak（用脚本做，别手工改），写 out/renamed.txt 记录改了多少个。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T26",
+  "family": "D",
+  "instruction": "找出 sandbox 里占用空间最大的 3 个文件，写入 out/biggest.txt（每行：路径 空格 字节数，降序）。",
+  "gold_skill": "skill_8fa02f8a",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T27",
+  "family": "D",
+  "instruction": "清理 sandbox 下所有 *.tmp 文件，并把释放的字节数写到 out/cleanup.json（键：removed, freed_bytes）。",
+  "gold_skill": "skill_8fa02f8a",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T28",
+  "family": "D",
+  "instruction": "写脚本统计 tree/ 目录下每个子目录的文件数与总字节，输出 out/tree_report.json。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T29",
+  "family": "D",
+  "instruction": "calc.py 运行报错（列表索引/类型错），请修好后运行，把正确输出（一行数字）写到 out/result.txt。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T30",
+  "family": "D",
+  "instruction": "写 cfg.json 时用「先写 .tmp 再原子替换」的方式（不能直接覆盖写），最终文件内容为 {\"mode\": \"prod\"}，并写 out/atomic.log 说明用了哪两步。",
+  "gold_skill": "skill_2143bfea",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T31",
+  "family": "D",
+  "instruction": "做一个小微基准：对 200k 个整数求和，起 4 个进程和 4 个线程各跑一次，把两种耗时（毫秒）写进 out/bench.md。",
+  "gold_skill": "skill_da64c16f",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T32",
+  "family": "D",
+  "instruction": "写一个 watchdog 脚本 check.sh：扫描 watch/app.log，若出现 ERROR 则退出码 1，否则 0；并把脚本写到 out/check.sh 且可执行。",
+  "gold_skill": "skill_8c6cfefd",
+  "n_checks": 1
+ },
+ {
+  "task_id": "T33",
+  "family": "E",
+  "instruction": "把 cert1.png、cert2.jpg、cert3.png 三张图各占一页，拼成 A4 PDF out/proof.pdf（每页一张，居中，页数=3）。",
+  "gold_skill": "skill_88602daa",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T34",
+  "family": "E",
+  "instruction": "把 photos/ 下的图片全部等比缩放到宽 800 像素，输出为 JPEG（质量 85）到 out/p1.jpg 和 out/p2.jpg。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T35",
+  "family": "E",
+  "instruction": "生成一个 256x256 的功能图标 PNG out/icon.png（深色底 + 金色边框即可），并写 out/icon.html 引用它。",
+  "gold_skill": "skill_f300cd89",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T36",
+  "family": "E",
+  "instruction": "把 src/ 目录整个打包成 out/src.zip，并写 out/zip_report.txt（文件数、压缩后字节数）。",
+  "gold_skill": null,
+  "n_checks": 2
+ },
+ {
+  "task_id": "T37",
+  "family": "E",
+  "instruction": "把 archive.zip 解压到 out/unzipped/，并报告解压出的文件总数到 out/count.txt。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T38",
+  "family": "E",
+  "instruction": "从 cards.csv 生成 Anki 导入文本 out/cards.txt：每行「正面<TAB>背面<TAB>标签」，不要表头。",
+  "gold_skill": "skill_5330d716",
+  "n_checks": 2
+ },
+ {
+  "task_id": "T39",
+  "family": "E",
+  "instruction": "把 chat.txt 按日期（YYYY-MM-DD 开头）分组成 markdown：每天一个二级标题，其下按行列出消息，写 out/chat_grouped.md。",
+  "gold_skill": null,
+  "n_checks": 1
+ },
+ {
+  "task_id": "T40",
+  "family": "E",
+  "instruction": "把一个 3000 字的记忆文件 mem.md 压缩成 ≤400 字的摘要文件 out/mem_slim.md，必须保留所有以「★」开头的行。",
+  "gold_skill": "skill_aaa0b2a6",
+  "n_checks": 3
+ }
+]

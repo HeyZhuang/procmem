@@ -1,0 +1,56 @@
+{
+ "n": 3000,
+ "by_policy": {
+  "no_verify": {
+   "latency_mean": 1,
+   "latency_median": 1.0,
+   "undetected_rate": 0.4,
+   "propagated_mean": 2,
+   "repair_rate": 0.477,
+   "final_ok": 0.477
+  },
+  "post_verify": {
+   "latency_mean": 1,
+   "latency_median": 1.0,
+   "undetected_rate": 0.0,
+   "propagated_mean": 0,
+   "repair_rate": 0.739,
+   "final_ok": 0.739
+  },
+  "pre_check": {
+   "latency_mean": 0.4,
+   "latency_median": 0.0,
+   "undetected_rate": 0.0,
+   "propagated_mean": 0,
+   "repair_rate": 0.72,
+   "final_ok": 0.72
+  }
+ },
+ "by_fault": {
+  "path_moved": [
+   "no_verify: 延迟1 未检0%",
+   "post_verify: 延迟1 未检0%",
+   "pre_check: 延迟0 未检0%"
+  ],
+  "iface_changed": [
+   "no_verify: 延迟1 未检0%",
+   "post_verify: 延迟1 未检0%",
+   "pre_check: 延迟0 未检0%"
+  ],
+  "dep_missing": [
+   "no_verify: 延迟1 未检0%",
+   "post_verify: 延迟1 未检0%",
+   "pre_check: 延迟0 未检0%"
+  ],
+  "format_changed": [
+   "no_verify: 延迟∞ 未检100%",
+   "post_verify: 延迟1 未检0%",
+   "pre_check: 延迟1 未检0%"
+  ],
+  "service_down": [
+   "no_verify: 延迟∞ 未检100%",
+   "post_verify: 延迟1 未检0%",
+   "pre_check: 延迟1 未检0%"
+  ]
+ }
+}
